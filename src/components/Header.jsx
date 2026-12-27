@@ -8,6 +8,8 @@ const NAV_LINKS = [
   { href: "#/download", label: "下载", match: "download" },
   { href: "https://doc.olivos.wiki/", label: "文档", external: true },
   { href: "https://plugins.olivos.run/", label: "插件", external: true },
+  { href: "https://forum.olivos.run/", label: "论坛", external: true },
+  { href: "https://afdian.com/a/OlivOS", label: "赞助", external: true },
   { href: "https://github.com/OlivOS-Team", label: "GitHub", external: true },
 ];
 
