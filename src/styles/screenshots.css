@@ -1,0 +1,110 @@
+/* =====================================================================
+   Hero 截图展示：两张 16:9 截图沿对角线错开叠放
+   - 后图在左上，前图在右下，相互重叠
+   - 图片预留位置：public/screenshots/hero-1.png、hero-2.png
+     （未放置时显示同比例占位框）
+   ===================================================================== */
+
+.shots {
+  position: relative;
+  width: min(760px, calc(100% - 40px));
+  aspect-ratio: 2 / 1;
+  margin-top: calc(var(--hero-gap-shots, 34px) + var(--hero-spread, 0px));
+  margin-inline: auto;
+  margin-bottom: 0;
+  user-select: none;
+  animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s backwards;
+}
+
+.shot {
+  position: absolute;
+  width: 62%;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(4, 28, 46, 0.35);
+  box-shadow: 0 28px 54px rgba(0, 30, 60, 0.45), 0 6px 16px rgba(0, 30, 60, 0.28);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.shot--back {
+  left: 0;
+  top: 0;
+  z-index: 1;
+}
+.shot--front {
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+}
+.shot:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 36px 64px rgba(0, 30, 60, 0.5), 0 8px 20px rgba(0, 30, 60, 0.3);
+}
+
+/* 占位框（图片放入 public/screenshots/ 之前显示） */
+.shot-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.88);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.07) 0 10px,
+      transparent 10px 20px
+    ),
+    rgba(4, 28, 46, 0.32);
+  border: 1px dashed rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+}
+.shot--back .shot-placeholder {
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 8% 9%;
+}
+
+.shot-ratio {
+  margin-bottom: 2px;
+  padding: 1px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+.shot-placeholder strong {
+  font-family: var(--font-display);
+  font-size: clamp(13px, 1.7vw, 17px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.shot-placeholder code {
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 1.2vw, 12px);
+  opacity: 0.8;
+  word-break: break-all;
+}
+
+@media (max-width: 560px) {
+  .shots {
+    width: calc(100% - 40px);
+    aspect-ratio: 2 / 1;
+  }
+  .shot-placeholder strong { font-size: 12px; }
+  .shot-placeholder code { display: none; }
+}

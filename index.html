@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OlivOS · 青果核心交互栈</title>
+  <meta name="description" content="OlivOS 是跨平台交互栈与聊天机器人框架，配套 OlivOS 托盘（OlivOS Companion）多实例客户端。此处提供最新正式版与测试版下载。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#00A0EA" id="themeColorMeta">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="OlivOS">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <script>
+    (function () {
+      try {
+        var saved = null;
+        try {
+          saved = localStorage.getItem("olivos-index-theme");
+        } catch (error) {}
+        var prefersDark = false;
+        try {
+          prefersDark =
+            window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        } catch (error) {}
+        if (saved === "dark" || (!saved && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        }
+        var meta = document.getElementById("themeColorMeta");
+        if (meta) {
+          meta.setAttribute(
+            "content",
+            document.documentElement.classList.contains("dark") ? "#242933" : "#00A0EA"
+          );
+        }
+      } catch (error) {}
+    })();
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <noscript>
+    <div class="container">
+      <p class="error-box">此页面需要启用 JavaScript 才能使用下载功能。</p>
+    </div>
+  </noscript>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
