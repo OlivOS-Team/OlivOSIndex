@@ -1561,6 +1561,77 @@ html.dark .ambient-aurora { opacity: 0.65; }
   .link-grid { grid-template-columns: 1fr; }
 }
 
+/* =====================================================================
+   悬停透视变形（参考 OlivaDice 主页的做法；由 src/lib/tilt.js 驱动）
+   - 指针位置写入 --tilt-x / --tilt-y（角度）与 --mx / --my（高光位置）
+   - scale 由 JS 按元素写入 --tilt-scale
+   ===================================================================== */
+
+.tilt {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --tilt-scale: 1.02;
+  --tilt-perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tilt.is-tilting {
+  transform: perspective(var(--tilt-perspective, 1000px)) rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg)) scale(var(--tilt-scale, 1.02));
+  transition: transform 0.09s linear;
+}
+/* 需要压过 .shot:hover 的 translateY(-3px)（同优先级但加载顺序更靠后） */
+.shot.tilt.is-tilting,
+.feature-shot.tilt.is-tilting {
+  transform: perspective(var(--tilt-perspective, 1000px)) rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg)) scale(var(--tilt-scale, 1.03));
+}
+.link-card.tilt.is-tilting {
+  transform: perspective(var(--tilt-perspective, 1000px)) rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg)) translateY(-4px) scale(var(--tilt-scale, 1.02));
+}
+.shot.tilt::before,
+.feature-shot.tilt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0) 55%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.shot.tilt.is-tilting::before,
+.feature-shot.tilt.is-tilting::before {
+  opacity: 1;
+}
+.link-card.tilt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0) 55%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.link-card.tilt.is-tilting::before {
+  opacity: 1;
+}
+.link-card.tilt > * {
+  position: relative;
+  z-index: 1;
+}
+
 @media (max-width: 1080px) {
   .download-card[data-product="companion"] .download-groups {
     grid-template-columns: repeat(3, minmax(0, 1fr));

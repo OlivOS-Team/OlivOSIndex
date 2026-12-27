@@ -1,4 +1,5 @@
 import { useState } from "react";
+import useTilt from "../hooks/useTilt.js";
 
 /**
  * Hero 截图展示：两张 16:9 截图沿对角线错开叠放（后图左上、前图右下）。
@@ -25,9 +26,10 @@ export const HERO_SHOTS = [
 
 function Shot({ shot }) {
   const [status, setStatus] = useState("loading"); // loading | loaded | error
+  const tiltRef = useTilt({ max: 10, scale: 1.03 });
 
   return (
-    <figure className={`shot shot--${shot.id}`}>
+    <figure ref={tiltRef} className={`shot shot--${shot.id} tilt`}>
       {status !== "error" ? (
         <img
           src={shot.src}

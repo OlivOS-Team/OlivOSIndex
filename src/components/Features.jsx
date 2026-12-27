@@ -1,4 +1,5 @@
 import { useState } from "react";
+import useTilt from "../hooks/useTilt.js";
 
 /**
  * 第二视图：4 个「描述 + 截图」左右交替的栏目（第 1、3 栏描述在左、截图在右；
@@ -49,9 +50,10 @@ export const FEATURES = [
 
 function FeatureShot({ feature }) {
   const [status, setStatus] = useState("loading"); // loading | loaded | error
+  const tiltRef = useTilt({ max: 10, scale: 1.03 });
 
   return (
-    <figure className="feature-shot feature-media">
+    <figure ref={tiltRef} className="feature-shot feature-media tilt">
       {status !== "error" ? (
         <img
           src={feature.src}

@@ -325,6 +325,12 @@
   background: rgba(4, 28, 46, 0.35);
   box-shadow: 0 28px 54px rgba(0, 30, 60, 0.45), 0 6px 16px rgba(0, 30, 60, 0.28);
 }
+.feature-shot {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+.feature-shot.tilt.is-tilting {
+  box-shadow: 0 34px 64px rgba(0, 30, 60, 0.55), 0 8px 20px rgba(0, 30, 60, 0.32);
+}
 .feature-shot img {
   display: block;
   width: 100%;

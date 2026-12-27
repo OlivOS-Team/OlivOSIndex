@@ -1,4 +1,5 @@
 import Icon from "./Icons.jsx";
+import useTilt from "../hooks/useTilt.js";
 
 export function SectionHead({ title, description, id }) {
   return (
@@ -174,6 +175,28 @@ const RESOURCES = [
   },
 ];
 
+function ResourceCard({ item }) {
+  const tiltRef = useTilt({ max: 10, scale: 1.02 });
+  return (
+    <a
+      ref={tiltRef}
+      className="plugin-card link-card tilt"
+      href={item.href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <div className="card-head">
+        <h3 className="card-title">{item.title}</h3>
+        <span className="link-card-icon">
+          <Icon name={item.icon} size={18} />
+        </span>
+      </div>
+      <p className="card-meta">{item.meta}</p>
+      <p className="card-summary">{item.summary}</p>
+    </a>
+  );
+}
+
 /** maa.plus 式的链接卡片网格（此处为 OlivOS 生态与官方资源）。 */
 export function ResourceLinks() {
   return (
@@ -181,22 +204,7 @@ export function ResourceLinks() {
       <SectionHead id="resources-title" title="生态与资源" description="官方文档、社区与合作伙伴" />
       <div className="link-grid">
         {RESOURCES.map((item) => (
-          <a
-            key={item.href}
-            className="plugin-card link-card"
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="card-head">
-              <h3 className="card-title">{item.title}</h3>
-              <span className="link-card-icon">
-                <Icon name={item.icon} size={18} />
-              </span>
-            </div>
-            <p className="card-meta">{item.meta}</p>
-            <p className="card-summary">{item.summary}</p>
-          </a>
+          <ResourceCard key={item.href} item={item} />
         ))}
       </div>
     </section>
