@@ -1,9 +1,14 @@
 import Icon from "./Icons.jsx";
 import useTilt from "../hooks/useTilt.js";
+import useReveal from "../hooks/useReveal.js";
 
-export function SectionHead({ title, description, id }) {
+export function SectionHead({ title, description, id, reveal = false }) {
+  const [ref, visible] = useReveal({ threshold: 0.2 });
   return (
-    <div className="section-head">
+    <div
+      ref={ref}
+      className={`section-head${reveal ? ` reveal-block${visible ? " is-revealed" : ""}` : ""}`}
+    >
       <div className="section-heading">
         <h2 id={id}>{title}</h2>
         {description ? <p className="section-desc">{description}</p> : null}
@@ -22,16 +27,22 @@ const QUICK_LINKS = [
 
 /** maa.plus 式的居中一排快捷入口按钮。 */
 export function QuickLinks() {
+  const [ref, visible] = useReveal({ threshold: 0.25 });
   return (
-    <section className="section quick-links-section" aria-label="快速链接">
+    <section
+      ref={ref}
+      className={`section quick-links-section${visible ? " is-revealed" : ""}`}
+      aria-label="快速链接"
+    >
       <div className="quick-links">
-        {QUICK_LINKS.map((link) => (
+        {QUICK_LINKS.map((link, index) => (
           <a
             key={link.href}
             className="btn btn-lg quick-link"
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
+            style={{ "--i": index }}
           >
             <Icon name={link.icon} size={18} />
             <span>{link.label}</span>
@@ -175,12 +186,18 @@ const RESOURCES = [
   },
 ];
 
-function ResourceCard({ item }) {
+function ResourceCard({ item, index = 0 }) {
   const tiltRef = useTilt({ max: 10, scale: 1.02 });
+  const [revealRef, revealed] = useReveal({ threshold: 0.12 });
+  const setRef = (element) => {
+    tiltRef.current = element;
+    revealRef.current = element;
+  };
   return (
     <a
-      ref={tiltRef}
-      className="plugin-card link-card tilt"
+      ref={setRef}
+      className={`plugin-card link-card tilt reveal${revealed ? " is-revealed" : ""}`}
+      style={{ "--reveal-delay": `${(index % 4) * 70}ms` }}
       href={item.href}
       target="_blank"
       rel="noopener noreferrer"
@@ -201,10 +218,15 @@ function ResourceCard({ item }) {
 export function ResourceLinks() {
   return (
     <section className="section" aria-labelledby="resources-title">
-      <SectionHead id="resources-title" title="生态与资源" description="官方文档、社区与合作伙伴" />
+      <SectionHead
+        id="resources-title"
+        title="生态与资源"
+        description="官方文档、社区与合作伙伴"
+        reveal
+      />
       <div className="link-grid">
-        {RESOURCES.map((item) => (
-          <ResourceCard key={item.href} item={item} />
+        {RESOURCES.map((item, index) => (
+          <ResourceCard key={item.href} item={item} index={index} />
         ))}
       </div>
     </section>

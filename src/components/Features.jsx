@@ -1,5 +1,6 @@
 import { useState } from "react";
 import useTilt from "../hooks/useTilt.js";
+import useReveal from "../hooks/useReveal.js";
 
 /**
  * 第二视图：4 个「描述 + 截图」左右交替的栏目（第 1、3 栏描述在左、截图在右；
@@ -74,21 +75,31 @@ function FeatureShot({ feature }) {
   );
 }
 
+function FeatureRow({ feature, index }) {
+  const [ref, revealed] = useReveal({ threshold: 0.12 });
+  const flip = index % 2 === 1;
+  return (
+    <article
+      ref={ref}
+      className={`feature-row${flip ? " feature-row--flip" : ""} reveal-row${
+        revealed ? " is-revealed" : ""
+      }`}
+    >
+      <div className="feature-copy">
+        <p className="feature-eyebrow">{feature.eyebrow}</p>
+        <h2 className="feature-title">{feature.title}</h2>
+        <p className="feature-desc">{feature.desc}</p>
+      </div>
+      <FeatureShot feature={feature} />
+    </article>
+  );
+}
+
 export default function Features() {
   return (
     <section className="features" aria-label="功能特性">
       {FEATURES.map((feature, index) => (
-        <article
-          key={feature.id}
-          className={`feature-row${index % 2 === 1 ? " feature-row--flip" : ""}`}
-        >
-          <div className="feature-copy">
-            <p className="feature-eyebrow">{feature.eyebrow}</p>
-            <h2 className="feature-title">{feature.title}</h2>
-            <p className="feature-desc">{feature.desc}</p>
-          </div>
-          <FeatureShot feature={feature} />
-        </article>
+        <FeatureRow key={feature.id} feature={feature} index={index} />
       ))}
     </section>
   );

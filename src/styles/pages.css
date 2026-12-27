@@ -44,8 +44,9 @@
   text-align: left;
   text-decoration: none;
   transition: background 0.25s, box-shadow 0.25s, transform 0.25s, border-color 0.25s;
-  animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.18s backwards;
+  animation: revealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.48s backwards;
 }
+.hero-dl-btn:nth-child(2) { animation-delay: 0.56s; }
 .hero-dl-btn:hover {
   background: var(--control-bg-hover);
   color: var(--brand);
@@ -154,6 +155,7 @@
   display: flex;
   justify-content: center;
   margin-top: 12px;
+  animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.66s backwards;
 }
 
 /* ---- 下载页（#/download） ---- */
@@ -292,6 +294,20 @@
 .feature-row--flip .feature-copy { order: 2; }
 .feature-row--flip .feature-media { order: 1; }
 
+/* 栏目的滚动出场：描述与截图从各自外侧滑入（单列时改为向上） */
+.feature-row.reveal-row > .feature-copy,
+.feature-row.reveal-row > .feature-shot { opacity: 0; }
+.feature-row.reveal-row.is-revealed > .feature-copy {
+  opacity: 1;
+  animation: revealInLeft 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.feature-row.reveal-row.is-revealed > .feature-shot {
+  opacity: 1;
+  animation: revealShotRight 0.85s cubic-bezier(0.22, 1, 0.36, 1) 110ms backwards;
+}
+.feature-row--flip.reveal-row.is-revealed > .feature-copy { animation-name: revealInRight; }
+.feature-row--flip.reveal-row.is-revealed > .feature-shot { animation-name: revealShotLeft; }
+
 .feature-eyebrow {
   margin: 0 0 10px;
   color: var(--muted-on-bg);
@@ -345,4 +361,8 @@
   .feature-media,
   .feature-row--flip .feature-media { order: 2; }
   .feature-desc { max-width: none; }
+  .feature-row.reveal-row.is-revealed > .feature-copy,
+  .feature-row--flip.reveal-row.is-revealed > .feature-copy { animation-name: revealUp; }
+  .feature-row.reveal-row.is-revealed > .feature-shot,
+  .feature-row--flip.reveal-row.is-revealed > .feature-shot { animation-name: revealShotUp; }
 }

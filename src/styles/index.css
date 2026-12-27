@@ -560,7 +560,6 @@ html.dark .theme-toggle .icon-moon { opacity: 1; transform: rotate(0deg) scale(1
 
 .section {
   margin-top: 30px;
-  animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s backwards;
 }
 .section-head {
   display: flex;
@@ -599,7 +598,6 @@ html.dark .theme-toggle .icon-moon { opacity: 1; transform: rotate(0deg) scale(1
      富余高度再由 HomePage 的 --hero-spread 均分追加 */
   --hero-gap-shots: clamp(32px, 4.2vh, 46px);
   --hero-gap-dl: clamp(38px, 4.6vh, 58px);
-  animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .hero-eyebrow {
@@ -634,6 +632,11 @@ html.dark .theme-toggle .icon-moon { opacity: 1; transform: rotate(0deg) scale(1
   line-height: 1.6;
   opacity: 0.95;
 }
+
+/* 首屏出场：眉标 → 标题 → 简介 → 截图 → 下载按钮 → 更多版本 依次入场 */
+.hero-eyebrow { animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards; }
+.hero-title { animation: heroTitleIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards; }
+.hero-subtitle { animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.24s backwards; }
 
 /* =====================================================================
    下载卡
@@ -1252,7 +1255,6 @@ html.dark .theme-toggle .icon-moon { opacity: 1; transform: rotate(0deg) scale(1
   color: var(--text);
   box-shadow: var(--shadow-small);
   transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  animation: cardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 .plugin-card:hover {
   background: var(--panel-soft);
@@ -1464,6 +1466,38 @@ html.dark .ambient-aurora { opacity: 0.65; }
   from { opacity: 0; transform: translateY(14px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+@keyframes heroTitleIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes heroShotsIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes revealInLeft {
+  from { opacity: 0; transform: translate3d(-30px, 16px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes revealInRight {
+  from { opacity: 0; transform: translate3d(30px, 16px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes revealShotLeft {
+  from { opacity: 0; transform: translate3d(-36px, 14px, 0) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes revealShotRight {
+  from { opacity: 0; transform: translate3d(36px, 14px, 0) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes revealUpSoft {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes revealShotUp {
+  from { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
 
 /* =====================================================================
    响应式
@@ -1559,6 +1593,30 @@ html.dark .ambient-aurora { opacity: 0.65; }
   .quick-links { gap: 8px; }
   .quick-link { flex: 1 1 calc(50% - 8px); min-width: 0; padding: 10px 12px; font-size: 14px; }
   .link-grid { grid-template-columns: 1fr; }
+}
+
+/* =====================================================================
+   滚动出场动画（由 src/hooks/useReveal.js 在元素进入视口时添加 .is-revealed）
+   ===================================================================== */
+
+.reveal-block { opacity: 0; }
+.reveal-block.is-revealed {
+  opacity: 1;
+  animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.quick-links-section .quick-link { opacity: 0; }
+.quick-links-section.is-revealed .quick-link {
+  opacity: 1;
+  animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+.link-card.reveal { opacity: 0; }
+.link-card.reveal.is-revealed {
+  opacity: 1;
+  animation: revealUpSoft 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
 }
 
 /* =====================================================================
@@ -1658,8 +1716,10 @@ html.dark .ambient-aurora { opacity: 0.65; }
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
   .ambient-particles,

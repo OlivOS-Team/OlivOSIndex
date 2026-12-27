@@ -13,7 +13,7 @@
   margin-inline: auto;
   margin-bottom: 0;
   user-select: none;
-  animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s backwards;
+  animation: heroShotsIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.34s backwards;
 }
 
 .shot {
