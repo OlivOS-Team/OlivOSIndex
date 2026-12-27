@@ -5,6 +5,7 @@ import { getDefaultMirrorsConfig, probeMirrorsDoc, resolveRoute } from "./lib/mi
 import { loadProxySettings, saveProxySettings, describeRoute } from "./lib/proxySettings.js";
 import { detectPlatform } from "./lib/platform.js";
 import { currentHash, parseRouteFromHash } from "./lib/router.js";
+import { applyRouteSeo } from "./lib/seo.js";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import ProxyPanel, { ProxyModal } from "./components/ProxyPanel.jsx";
@@ -50,7 +51,9 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = PAGE_TITLES[route.name] || PAGE_TITLES.notfound;
+    const title = PAGE_TITLES[route.name] || PAGE_TITLES.notfound;
+    document.title = title;
+    applyRouteSeo(title, { noindex: route.name === "notfound" });
   }, [route]);
 
   // 静默自动选路：页面加载后立即在后台测速全部线路（不阻塞页面、不需要打开线路面板）

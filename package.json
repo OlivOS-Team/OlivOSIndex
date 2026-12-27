@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "node scripts/generate-seo.mjs",
     "preview": "vite preview",
     "test": "node --test src/lib/mirrors.test.js src/lib/proxySettings.test.js src/lib/releases.test.js src/lib/platform.test.js",
     "update-releases": "node scripts/update-releases.mjs"
